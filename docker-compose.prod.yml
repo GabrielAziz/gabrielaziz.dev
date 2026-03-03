@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile 
+    volumes:
+      - storage:/rails/storage
+    env_file:
+      - .env.production #TODO: Decidir como gerenciar as variáveis de ambiente em produção
+    command: ./bin/rails server
+    ports:
+      - "80:3000" #* Mapeia a porta padrão da web para o Rails
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    env_file:
+      - .env.production
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+  storage:

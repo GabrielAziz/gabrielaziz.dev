@@ -1,12 +1,8 @@
 source "https://rubygems.org"
 
-# Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.1.2"
-# Use postgresql as the database for Active Record
 gem "pg", "~> 1.1"
-# Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
-# Build JSON APIs with ease [https://github.com/rails/jbuilder]
 # gem "jbuilder"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
@@ -15,10 +11,20 @@ gem "puma", ">= 5.0"
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
-# Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
+# SOLID Cache
 gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
+
+# Serialização (Global)
+# blueprinter: Para serialização JSON rápida e flexível com suporte a views.
+gem "blueprinter"
+# oj: Para acelerar o processamento de JSON no Rails.
+gem "oj"
+
+# Segurança e Performance (Global)
+# rack-attack: Para implementar Throttle e Rate Limiting (proteção de endpoints).
+gem "rack-attack"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
@@ -45,6 +51,34 @@ group :development, :test do
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
 
-  # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
-  gem "rubocop-rails-omakase", require: false
+  # rspec-rails: Framework de testes principal.
+  gem "rspec-rails"
+  # factory_bot_rails: Para criação de instâncias de teste.
+  gem "factory_bot_rails"
+  # shoulda-matchers: Para testes de models e controllers mais expressivos.
+  gem "shoulda-matchers"
+  # faker: Para gerar dados aleatórios nos testes e seeds.
+  gem "faker"
+
+  # rubocop*: Para manter o padrão de código sênior.
+  gem "rubocop", require: false
+  gem "rubocop-rails", require: false
+  gem "rubocop-performance", require: false
+  gem "rubocop-rspec", require: false
+
+  # bullet: Para detectar queries N+1 e melhorar a performance do banco.
+  gem "bullet"
+end
+
+group :development do
+  # Ferramentas de Console e Debug interativo.
+  gem "pry-rails"
+  gem "pry-byebug"
+  gem "pry-doc"
+
+  # amazing_print: Para formatar o output do console com cores e indentação.
+  gem "amazing_print"
+
+  # rack-mini-profiler: Para analisar o tempo de resposta da API no ambiente de dev.
+  gem "rack-mini-profiler", require: false
 end

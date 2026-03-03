@@ -1,8 +1,50 @@
-# Omakase Ruby styling for Rails
-inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+require:
+  - rubocop-rails
+  - rubocop-performance
+  - rubocop-rspec
 
-# Overwrite or add rules to create your own house style
-#
-# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
-# Layout/SpaceInsideArrayLiteralBrackets:
-#   Enabled: false
+AllCops:
+  NewCops: enable
+  Exclude:
+    - 'db/**/*'
+    - 'config/**/*'
+    - 'script/**/*'
+    - 'bin/**/*'
+    - 'node_modules/**/*'
+    - 'vendor/**/*'
+    - 'tmp/**/*'
+    - 'storage/**/*'
+    - 'public/**/*'
+
+# --- Regras de Estilo ---
+
+# Não exige comentários no topo de cada classe (muito ruidoso para portfólio)
+Style/Documentation:
+  Enabled: false
+
+# Permite aspas duplas (padrão Rails moderno)
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+# Impede que métodos fiquem gigantescos (bom para manter o código limpo)
+Metrics/MethodLength:
+  Max: 15
+  Exclude:
+    - 'db/migrate/*.rb'
+
+# Aumenta o limite de caracteres por linha para 120 (padrão moderno)
+Layout/LineLength:
+  Max: 120
+  AllowedPatterns: ['\A#']
+
+# --- Regras de Rails ---
+
+# Garante que você use os helpers do Rails 8 corretamente
+Rails:
+  Enabled: true
+
+# --- Regras de Testes (RSpec) ---
+
+# Permite blocos longos em arquivos de teste (comum em specs)
+RSpec/ExampleLength:
+  Max: 20
