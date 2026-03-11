@@ -105,7 +105,7 @@ Para garantir prazos assertivos, o desenvolvimento deste projeto está dividido 
 ### Dia 1-3: Infraestrutura e Autenticação (Foco Atual)
 - [x] Configurar Docker, Docker Compose e README
 - [x] Inicializar app Rails 8 em modo API configurado com PostgreSQL.
-- [ ] Configurar Solid Queue, Solid Cache e Solid Cable.
+- [x] Configurar Solid Queue, Solid Cache e Solid Cable.
 - [ ] Gerar Autenticação nativa do Rails 8 com Sessões limitadas com HTTP-only cookies.
 - [ ] Definir papéis (`ADMIN` e `CLIENT`) com controle de autorização.
 

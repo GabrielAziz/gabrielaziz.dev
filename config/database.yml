@@ -90,15 +90,4 @@ production:
     database: gabrielaziz_dev_production
     username: gabrielaziz_dev
     password: <%= ENV["GABRIELAZIZ_DEV_DATABASE_PASSWORD"] %>
-  cache:
-    <<: *primary_production
-    database: gabrielaziz_dev_production_cache
-    migrations_paths: db/cache_migrate
-  queue:
-    <<: *primary_production
-    database: gabrielaziz_dev_production_queue
-    migrations_paths: db/queue_migrate
-  cable:
-    <<: *primary_production
-    database: gabrielaziz_dev_production_cable
-    migrations_paths: db/cable_migrate
+  # Removed cache, queue, and cable to use the primary database only.

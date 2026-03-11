@@ -3,10 +3,19 @@ default: &default
     - polling_interval: 1
       batch_size: 500
   workers:
-    - queues: "*"
+    # Fila para processos de baixo custo (também atende a fila default)
+    # Tem mais threads dedicadas pois os processos são rápidos e gastam poucos recursos.
+    - queues: "default, low_cost"
       threads: 3
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
       polling_interval: 0.1
+    
+    # Fila para processos pesados/custosos
+    # Tem menos threads para evitar sobrecarregar o hardware e não travar o servidor.
+    - queues: "costly"
+      threads: 1
+      processes: <%= ENV.fetch("COSTLY_JOB_CONCURRENCY", 1) %>
+      polling_interval: 0.5
 
 development:
   <<: *default

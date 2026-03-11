@@ -50,8 +50,11 @@ Rails.application.configure do
   # Append comments with runtime information tags to SQL queries in logs.
   config.active_record.query_log_tags_enabled = true
 
-  # Highlight code that enqueued background job in logs.
-  config.active_job.verbose_enqueue_logs = true
+  # SOLID QUEUE
+  config.active_job.verbose_enqueue_logs = true # Loga os jobs enqueued
+  config.active_job.queue_adapter = :solid_queue # Define o adapter para o Solid Queue
+  config.solid_queue.preserve_finished_jobs = true # Preserva os jobs finalizados
+  config.solid_queue.clear_finished_jobs_after = 1.day # Limpa os jobs finalizados apos 1 dia
 
   # Highlight code that triggered redirect in logs.
   config.action_dispatch.verbose_redirect_logs = true
