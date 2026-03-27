@@ -6,7 +6,7 @@ gem "puma", ">= 5.0"
 # gem "jbuilder"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
-# gem "bcrypt", "~> 3.1.7"
+gem "bcrypt", "~> 3.1.7"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
@@ -25,6 +25,9 @@ gem "oj"
 # Segurança e Performance (Global)
 # rack-attack: Para implementar Throttle e Rate Limiting (proteção de endpoints).
 gem "rack-attack"
+
+# Autenticação JWT stateless
+gem "jwt", "~> 2.9"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
@@ -50,6 +53,10 @@ group :development, :test do
 
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
+
+  # simplecov: Para análise de cobertura de código.
+  gem "simplecov", require: false
+  gem "simplecov-console", require: false
 
   # rspec-rails: Framework de testes principal.
   gem "rspec-rails"

@@ -1,0 +1,16 @@
+pt-BR:
+  activerecord:
+    models:
+      user: "Usuário"
+    attributes:
+      user:
+        role: "Papel"
+        role_list:
+          client: "Cliente"
+          admin: "Administrador"
+        email: "E-mail"
+        nickname: "Apelido"
+        name: "Nome"
+        biography: "Biografia"
+        password: "Senha"
+        password_confirmation: "Confirmação de Senha"

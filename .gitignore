@@ -31,3 +31,25 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+
+# Ignore bundler-generated binstubs, keep only project-specific ones.
+/bin/*
+!/bin/rails
+!/bin/rake
+!/bin/bundle
+!/bin/setup
+!/bin/dev
+!/bin/ci
+!/bin/jobs
+!/bin/docker-entrypoint
+!/bin/kamal
+!/bin/rspec
+!/bin/brakeman
+!/bin/rubocop
+!/bin/bundle-audit
+!/bin/bundler-audit
+!/bin/bootsnap
+!/bin/thrust
+!/bin/puma
+!/bin/pumactl
+/coverage/

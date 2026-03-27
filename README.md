@@ -106,7 +106,7 @@ Para garantir prazos assertivos, o desenvolvimento deste projeto está dividido 
 - [x] Configurar Docker, Docker Compose e README
 - [x] Inicializar app Rails 8 em modo API configurado com PostgreSQL.
 - [x] Configurar Solid Queue, Solid Cache e Solid Cable.
-- [ ] Gerar Autenticação nativa do Rails 8 com Sessões limitadas com HTTP-only cookies.
+- [ ] Gerar Autenticação nativa do Rails 8 com JWT com HTTP-only cookies.
 - [ ] Definir papéis (`ADMIN` e `CLIENT`) com controle de autorização.
 
 ### Dia 4-6: Gestão de Currículos (Resumes) e Storage
