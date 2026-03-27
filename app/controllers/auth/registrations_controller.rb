@@ -10,7 +10,7 @@ module Auth
         token = JwtService.encode(user.jwt_payload)
         set_jwt_cookie(token)
 
-        render json: user_response(user), status: :created
+        render json: UserBlueprint.render(user), status: :created
       else
         render json: { errors: user.errors.full_messages }, status: :unprocessable_content
       end
@@ -20,18 +20,6 @@ module Auth
 
     def user_params
       params.expect(user: %i[email password password_confirmation nickname name biography])
-    end
-
-    # TODO: adicionar gem de serializaxao de dados
-    def user_response(user)
-      {
-        id: user.id,
-        email: user.email,
-        nickname: user.nickname,
-        name: user.name,
-        role: user.role,
-        biography: user.biography
-      }
     end
 
     def set_jwt_cookie(token)
