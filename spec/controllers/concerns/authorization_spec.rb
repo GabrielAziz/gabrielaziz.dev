@@ -13,7 +13,7 @@ RSpec.describe Authorization, type: :request do
   let!(:client) { create(:user) }
 
   describe "#ensure_administrator" do
-    context "when user is an admin" do
+    context "quando o usuário é admin" do
       subject { response }
 
       before do
@@ -25,7 +25,7 @@ RSpec.describe Authorization, type: :request do
       it { is_expected.to have_http_status(:ok) }
     end
 
-    context "when user is not an admin (client)" do
+    context "quando o usuário não é admin (client)" do
       subject { response }
 
       before do
@@ -36,7 +36,7 @@ RSpec.describe Authorization, type: :request do
       it { is_expected.to have_http_status(:forbidden) }
     end
 
-    context "when not authenticated (current_user is nil)" do
+    context "quando não autenticado (current_user é nil)" do
       subject { response }
 
       before do

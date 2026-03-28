@@ -15,14 +15,14 @@ RSpec.describe "Auth::Registrations", type: :request do
   end
 
   describe "POST /auth/signup" do
-    context "with valid parameters" do
-      it "returns 201 created" do
+    context "com parâmetros válidos" do
+      it "retorna 201 created" do
         post auth_signup_path, params: valid_params, as: :json
 
         expect(response).to have_http_status(:created)
       end
 
-      it "returns the created user data" do
+      it "retorna os dados do usuário criado" do
         post auth_signup_path, params: valid_params, as: :json
         json = response.parsed_body
 
@@ -31,63 +31,63 @@ RSpec.describe "Auth::Registrations", type: :request do
         expect(json["role"]).to eq("client")
       end
 
-      it "capitalizes the user name" do
+      it "capitaliza o nome do usuário" do
         post auth_signup_path, params: valid_params, as: :json
         json = response.parsed_body
 
         expect(json["name"]).to eq("New User")
       end
 
-      it "sets a JWT cookie" do
+      it "define um cookie JWT" do
         post auth_signup_path, params: valid_params, as: :json
 
         expect(response.cookies["jwt"]).to be_present
       end
 
-      it "creates user with client role by default" do
+      it "cria usuário com role client por padrão" do
         post auth_signup_path, params: valid_params, as: :json
 
         expect(User.last.role).to eq("client")
       end
     end
 
-    context "with invalid parameters" do
-      it "returns 422 when email is missing" do
+    context "com parâmetros inválidos" do
+      it "retorna 422 quando email está faltando" do
         post auth_signup_path, params: { user: valid_params[:user].except(:email) }, as: :json
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(response.parsed_body["errors"]).to be_present
       end
 
-      it "returns 422 when email is already taken" do
+      it "retorna 422 quando email já está em uso" do
         create(:user, email: "newuser@example.com")
         post auth_signup_path, params: valid_params, as: :json
 
         expect(response).to have_http_status(:unprocessable_content)
       end
 
-      it "returns 422 when nickname is already taken" do
+      it "retorna 422 quando nickname já está em uso" do
         create(:user, nickname: "new_user")
         post auth_signup_path, params: valid_params, as: :json
 
         expect(response).to have_http_status(:unprocessable_content)
       end
 
-      it "returns 422 when nickname has invalid characters" do
+      it "retorna 422 quando nickname tem caracteres inválidos" do
         invalid = valid_params.deep_merge(user: { nickname: "invalid nick" })
         post auth_signup_path, params: invalid, as: :json
 
         expect(response).to have_http_status(:unprocessable_content)
       end
 
-      it "returns 422 when name has numbers" do
+      it "retorna 422 quando nome tem números" do
         invalid = valid_params.deep_merge(user: { name: "User123" })
         post auth_signup_path, params: invalid, as: :json
 
         expect(response).to have_http_status(:unprocessable_content)
       end
 
-      it "returns 422 when password confirmation doesn't match" do
+      it "retorna 422 quando a confirmação de senha não confere" do
         invalid = valid_params.deep_merge(user: { password_confirmation: "different" })
         post auth_signup_path, params: invalid, as: :json
 

@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe User, type: :model do
   subject(:user) { build(:user) }
 
-  describe "validations" do
+  describe "validações" do
     it { is_expected.to have_secure_password }
 
     # email
@@ -40,19 +40,19 @@ RSpec.describe User, type: :model do
 
   describe "callbacks" do
     describe "#capitalize_name" do
-      it "capitalizes each word of the name" do
+      it "capitaliza cada palavra do nome" do
         user.name = "gabriel aziz"
         user.valid?
         expect(user.name).to eq("Gabriel Aziz")
       end
 
-      it "handles single-word names" do
+      it "lida com nomes de uma única palavra" do
         user.name = "gabriel"
         user.valid?
         expect(user.name).to eq("Gabriel")
       end
 
-      it "handles names with multiple spaces" do
+      it "lida com nomes com múltiplos espaços" do
         user.name = "maria  da  silva"
         user.valid?
         expect(user.name).to eq("Maria Da Silva")
@@ -60,7 +60,7 @@ RSpec.describe User, type: :model do
     end
 
     describe "#normalize_email" do
-      it "lowercases and strips whitespace from email" do
+      it "converte para minúsculas e remove espaços em branco do email" do
         user.email = " TEST@EXAMPLE.COM "
         user.valid?
         expect(user.email).to eq("test@example.com")
@@ -73,7 +73,7 @@ RSpec.describe User, type: :model do
     
     before { user.save! }
 
-    it "returns a hash with correct id, email and role" do
+    it "retorna um hash com os valores corretos de id, email e role" do
       expect(payload).to include(
         id: user.id,
         email: user.email,
@@ -81,7 +81,7 @@ RSpec.describe User, type: :model do
       )
     end
 
-    context "when admin" do
+    context "quando admin" do
       let(:user) { create(:user, :admin) }
       it { expect(payload[:role]).to eq("admin") }
     end
@@ -90,23 +90,23 @@ RSpec.describe User, type: :model do
   describe "#humanized_role" do
     subject(:humanized_role) { user.humanized_role }
 
-    context "when role is client" do
+    context "quando a role é client" do
       let(:user) { build(:user, role: :client) }
       it { is_expected.to eq(User.human_attribute_name("role_list.client")) }
     end
 
-    context "when role is admin" do
+    context "quando a role é admin" do
       let(:user) { build(:user, :admin) }
       it { is_expected.to eq(User.human_attribute_name("role_list.admin")) }
     end
   end
 
-  describe "role helpers" do
-    context "when created as client by default" do
+  describe "helpers de role" do
+    context "quando criado como client por padrão" do
       it { is_expected.to be_client }
     end
 
-    context "when created with admin trait" do
+    context "quando criado com trait admin" do
       subject { build(:user, :admin) }
       it { is_expected.to be_admin }
     end
