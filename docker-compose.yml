@@ -4,9 +4,14 @@ services:
       context: .
       dockerfile: Dockerfile.dev
       args:
-        RUBY_VERSION: 3.4.4
-    user: "1000:1000"
-    command: bash -c "rm -f tmp/pids/server.pid && bundle check || bundle install && bin/rails server -b '0.0.0.0'"
+        RUBY_VERSION: "3.4.4"
+    command: >
+      bash -c "
+        rm -f tmp/pids/server.pid &&
+        bundle check || bundle install &&
+        bundle exec rails db:migrate &&
+        bundle exec rails server -b 0.0.0.0
+      "
     env_file:
       - .env.development
     volumes:
@@ -14,15 +19,15 @@ services:
       - bundle:/usr/local/bundle
     ports:
       - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
     develop:
       watch:
         - action: rebuild
           path: Gemfile
         - action: rebuild
           path: Gemfile.lock
-    depends_on:
-      db:
-        condition: service_healthy
 
   db:
     image: postgres:16-alpine
