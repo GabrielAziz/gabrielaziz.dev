@@ -27,7 +27,7 @@ gem "oj"
 gem "rack-attack"
 
 # Autenticação JWT stateless
-gem "jwt", "~> 2.9"
+gem "jwt", "~> 3.1"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
